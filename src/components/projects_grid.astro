@@ -1,51 +1,40 @@
 ---
-import { Image } from "astro:assets";
-import sistemaGestionActivos from "../assets/projects/Sistema_Gestion_Activos_Informaticos.png";
-import sistemaIventarioIsp from "../assets/projects/Sistema_Inventario_ISP.png";
-import sistemaGestionEmpleados from "../assets/projects/Sistema_Gestion_Empleados.png";
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+
+import imgSistemaGestionActivos from '../assets/projects/Sistema_Gestion_Activos_Informaticos.png';
+import imgFlujoN8NAtencionCliente from '../assets/projects/Flujo_N8N_atencion_al_cliente.png';
+import imgSistemaGestionEmpleados from '../assets/projects/Sistema_Gestion_Empleados.png';
+
+const projectImages: Record<string, typeof imgSistemaGestionActivos> = {
+    'sistema-gestion-activos': imgSistemaGestionActivos,
+    'flujo-n8n-atencioncliente': imgFlujoN8NAtencionCliente,
+    'sistema-gestion-empleados': imgSistemaGestionEmpleados,
+};
 ---
 
 <section class="projects-container" id="projects-container">
-    <h2>Trabajos Realizados</h2>
+    <h2 class="section-title--center">Trabajos Realizados</h2>
     <div class="projects-grid">
-        <article class="project-card">
-            <div class="image-placeholder">
-                <Image src={sistemaGestionActivos}
-                alt="Imagen de sistema desarrollado por nuestro equipo de programadores en Venezuela, Maturin Estado Monagas"
-                loading="lazy"
-                decoding="async">
-            </div>
-            <div class="content">
-                <h3 class="project-title">Sistema de Gestion de Insidencias y Mantenimientos a Equipos Informaticos<h3>
-                <p>Software moderno y profesional desarrollado para dar seguimiento a incidencias en activos informaticos de la empresa.</p>
-            </div>       
-        </article>
-
-        <article class="project-card">
-            <div class="image-placeholder">
-                <Image src={sistemaIventarioIsp} 
-                alt="Imagen de sistema desarrollado por nuestro equipo de programadores en Venezuela, Maturin Estado Monagas"
-                loading="lazy"
-                decoding="async">
-            </div>
-            <div class="content">
-                <h3 class="project-title">Sistema de Gestion de Inventario de Materiales por Sede Para ISP<h3>
-                <p>Sistema profesional para la gestion del inventario de materiales de ISP por sede.</p>
-            </div>       
-        </article>
-
-        <article class="project-card">
-            <div class="image-placeholder">
-                <Image src={sistemaGestionEmpleados} 
-                alt="Imagen de sistema desarrollado por nuestro equipo de programadores en Venezuela, Maturin Estado Monagas"
-                loading="lazy"
-                decoding="async">
-            </div>
-            <div class="content">
-                <h3 class="project-title">Sistema Gestion de Empleados<h3>
-                <p>Sistema de informacion profesional desarrollado para la gestion del personal empresarial.</p>
-            </div>       
-        </article>
+        {projects.map((project) => {
+            const ImageSrc = projectImages[project.id];
+            return (
+                <article class="project-card">
+                    <div class="image-placeholder">
+                        <Image
+                            src={ImageSrc}
+                            alt={project.alt}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </div>
+                    <div class="content">
+                        <h3 class="project-title">{project.title}</h3>
+                        <p>{project.description}</p>
+                    </div>
+                </article>
+            );
+        })}
     </div>
 </section>
 
@@ -57,53 +46,67 @@ import sistemaGestionEmpleados from "../assets/projects/Sistema_Gestion_Empleado
         display: block;
         object-fit: cover;
         border-radius: 10px;
-        object-fit: cover;
     }
 
     h2{
         display: inline-block;
-        border-bottom: 3px solid rgb(240, 116, 116);
+        border-bottom: 3px solid var(--color-focus-ring);
         padding-bottom: 8px;
-        font-weight: bold;
+        font-weight: 600;
+        color: var(--color-text);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        line-height: 1.2;
+    }
+
+    .section-title--center {
+        display: block;
+        width: fit-content;
+        margin: 1.5rem auto 3rem auto;
+        text-align: center;
     }
 
     p{
         font-weight: normal;
-        font-size: 18px;
-        color: #adadad;
+        font-size: 1.0625rem;
+        color: var(--color-text-muted);
+        line-height: 1.65;
     }
 
     .projects-container{
-        padding: 1rem 5%;
-        color: white;
-        background-color: rgb(20, 20, 20);
+        padding: 2rem 5%;
+        color: var(--color-text);
+        background-color: #F1F3F5;
     }
 
     .projects-grid{
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         margin-bottom: 50px;
-        color: white;
+        color: var(--color-text);
         gap: 20px;
     }
 
     .project-card{
         border-radius: 12px;
         padding: 20px;
-        background: #252525;
+        background: var(--color-bg);
         overflow: hidden;
-        border: none;
+        border: 1px solid var(--color-border);
         margin-top: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         transition: 0.3s;
     }
 
     .project-title{
-        font-size: 20px;
-        font-weight: bold;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+        line-height: 1.3;
     }
 
     .project-card:hover{
-        transform: translateY(-10PX);
+        transform: translateY(-10px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
 
 </style>
