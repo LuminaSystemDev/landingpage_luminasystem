@@ -1,43 +1,109 @@
-# Astro Starter Kit: Minimal
+# LuminaSystem - Landing Page
 
-```sh
-npm create astro@latest -- --template minimal
+Landing page corporativa para **LuminaSystem**, un emprendimiento de startup tecnológica especializada en desarrollo de software a medida, automatización de procesos y soluciones digitales para empresas en Venezuela y Latinoamérica. Construida con [Astro](https://astro.build), optimizada para rendimiento y desplegada en Vercel.
+
+## 📋 Descripción
+
+Sitio web de una sola página (landing page) que presenta los servicios, proyectos realizados, información sobre el equipo y un formulario de contacto para solicitud de servicios de desarrollo web, sistemas de información, aplicaciones móviles, automatizaciones e integraciones, consultorías y soporte técnico.
+
+### Características principales
+- **Astro** como framework de renderizado estático
+- **Diseño responsivo** adaptado a móviles, tabletas y escritorio
+- **Componentes modulares** en `.astro` con estilos scoped
+- **Formulario de contacto** con envío de correo vía Resend
+- **Iconos Feather** para los servicios
+- **Tipografía** Poppins y Inter vía Fontsource
+- **Despliegue en Vercel** mediante adapter oficial
+
+## 🛠️ Instalación y ejecución
+
+### Requisitos previos
+- [Node.js](https://nodejs.org/) (v18 o superior)
+- [npm](https://www.npmjs.com/) o [yarn](https://yarnpkg.com/)
+- Una cuenta en [Resend](https://resend.com) para el envío de emails (opcional, solo para el formulario de contacto)
+
+### Pasos
+
+1. **Clona el repositorio**
+   ```bash
+   git clone https://github.com/LuminaSystemDev/landingpage_luminasystem.git
+   cd landingpage_luminasystem
+   ```
+
+2. **Instala las dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Configura las variables de entorno**
+   Crea un archivo `.env` en la raíz del proyecto con la siguiente variable:
+   ```env
+   API_SEND_MAIL_RESEND=tu_api_key_de_resend
+   ```
+
+4. **Ejecuta en modo desarrollo**
+   ```bash
+   npm run dev
+   ```
+   El sitio estará disponible en `http://localhost:4321`.
+
+5. **Construye para producción**
+   ```bash
+   npm run build
+   ```
+   El resultado se genera en la carpeta `dist/`.
+
+6. **Vista previa de la build localmente**
+   ```bash
+   npm run preview
+   ```
+
+### Comandos disponibles
+
+| Comando | Acción |
+|---------|--------|
+| `npm install` | Instala todas las dependencias |
+| `npm run dev` | Inicia el servidor de desarrollo en `localhost:4321` |
+| `npm run build` | Genera la build de producción en `./dist/` |
+| `npm run preview` | Vista previa local de la build de producción |
+| `npm run astro` | Ejecuta comandos de la CLI de Astro |
+
+## 🚀 Despliegue
+
+El proyecto está configurado para desplegarse automáticamente en **Vercel** mediante el adapter `@astrojs/vercel`. Cada push a la rama `main` del repositorio GitHub activa un nuevo despliegue.
+
+## 📁 Estructura del proyecto
+
 ```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
 /
 ├── public/
+│   ├── favicon.ico
+│   └── favicon.svg
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── assets/
+│   │   ├── hero/
+│   │   └── projects/
+│   ├── components/
+│   │   ├── about.astro
+│   │   ├── contact_form.astro
+│   │   ├── footer.astro
+│   │   ├── header.astro
+│   │   ├── hero.astro
+│   │   ├── projects_grid.astro
+│   │   └── Services.astro
+│   ├── data/
+│   │   ├── about.ts
+│   │   ├── projects.ts
+│   │   └── services.ts
+│   ├── pages/
+│   │   └── index.astro
+│   └── styles/
+│       └── global.css
+├── astro.config.mjs
+├── package.json
+└── README.md
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 📄 Licencia
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Este proyecto es de propiedad de LuminaSystem. Todos los derechos reservados.
