@@ -3,7 +3,7 @@
 
 <header>
     <nav class="navbar">
-        <div class="logo">Lumina<span>System</div>
+        <div class="logo">Lumina<span>System</span></div>
         <ul class="nav-links">
             <li><a href="#hero">Inicio</a></li>
             <li><a href="#projects-container">Trabajos</a></li>
@@ -24,15 +24,17 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background-color: rgb(34, 34, 34);
+        background-color: var(--color-bg);
         padding: 1rem 5%;
         width: 100%;
+        border-bottom: 1px solid var(--color-border);
     }
 
     .logo {
-        color: white;
-        font-size: 24px;
-        font-weight: bold;
+        color: var(--color-text);
+        font-size: 1.375rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
     }
 
     .nav-links {
@@ -43,12 +45,13 @@
 
     a {
         text-decoration: none;
-        font-size: 20px;
-        color: white;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--color-text);
     }
 
     a:hover{
-        color: rgb(240, 116, 116);
+        color: var(--color-accent);
     }
 
     @media (max-width: 430px) {
