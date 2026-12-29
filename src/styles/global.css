@@ -1,0 +1,42 @@
+/* --- TIPOGRAFÍA GLOBAL --- */
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+:root {
+    --font-heading: 'Poppins', 'Segoe UI', sans-serif;
+    --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+
+    --color-bg: #FFFFFF;
+    --color-bg-secondary: #F9FAFB;
+    --color-text: #111827;
+    --color-text-muted: #6B7280;
+    --color-border: #E5E7EB;
+    --color-accent: #2563EB;
+    --color-accent-strong: #1D4ED8;
+    --color-accent-contrast: #1E40AF;
+    --color-focus-ring: #3B82F6;
+}
+
+html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+button, input, textarea, label, select {
+    font-family: var(--font-body);
+}
