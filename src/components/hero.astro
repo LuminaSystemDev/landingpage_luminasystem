@@ -1,15 +1,15 @@
 ---
 // --- SECCION DE LOGICA (JS) ---
 import {Image} from 'astro:assets';
-import heroImage from '../assets/hero/img_hero_01.webp';
+import heroImage from '../assets/hero/img_hero_06.webp';
 
 ---
 <section class="hero" id="hero">
     <Image src={heroImage} alt="Fondo de LuminaSystem" loading="eager" fetchpriority="high" class="hero-bg-img" />
     <div class="hero-content">
         <h1 class="name">LuminaSystem</h1>
-        <h2 class="text-hero">Desarrollo de aplicaciones Web, Mobiles y Escritorio Freelancer</h2>
-        <button class="action"><a class="ir-contact-form" href="#contact-form-section">Automatiza Tu Negocio Ya!!!</a></button>
+        <h2 class="text-hero">Soluciones digitales que impulsan el crecimiento de tu negocio</h2>
+        <button class="action"><a class="ir-servicios" href="#servicios">&#8595;</a></button>
     </div>
 </section>
 
@@ -44,47 +44,69 @@ import heroImage from '../assets/hero/img_hero_01.webp';
         position: relative;
         z-index: 1;
         margin: 40px;
-        padding: 20px;
+        padding: 40px;
         text-align: center;
-        font-size: 24px;
-        color: white;
+        color: #FFFFFF;
+    }
+
+    .name {
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
     }
 
     .name, .text-hero {
-        text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+        text-shadow: 0px 9px 22px rgba(0, 0, 0, 0.95), 0px 5px 9px rgba(0, 0, 0, 0.8);
     }
 
     .text-hero{
         margin-top: 30px;
         margin-bottom: 20px;
+        font-size: clamp(1.125rem, 2vw, 1.375rem);
+        font-weight: 400;
+        line-height: 1.5;
     }
 
     .action {
-        margin: 10px;
+        margin: 10px auto;
         padding: 0;
         border: none;
-        border-radius: 5px;
-        background-color:rgb(241, 75, 75);
-        box-shadow: 0px 4px 10px rgb(0, 0, 0, 0.4);
-        font-size: 18px;
+        border-radius: 50%;
+        width: 72px;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        transform: translateY(-2px);
+        background-color: var(--color-accent);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.4);
         cursor: pointer;
+        transition:
+            background-color 0.2s ease,
+            transform 0.2s ease;
     }
 
     .action:hover {
-        background-color: white;
+        background-color: var(--color-accent-strong);
+        transform: translateY(-4px);
     }
 
-    .ir-contact-form {
-        display: block;
-        padding: 15px 20px;
+    .ir-servicios {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
         height: 100%;
-        color: white;
+        color: #FFFFFF;
+        font-size: 1.75rem;
+        line-height: 1;
         text-decoration: none;
     }
 
-    .ir-contact-form:hover {
-        color:rgb(224, 57, 57);
+    .ir-servicios:hover {
+        color: #FFFFFF;
     }
 
 </style>
