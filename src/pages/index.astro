@@ -6,8 +6,11 @@ import { Resend } from 'resend';
 import Header from "../components/header.astro";
 import Hero from "../components/hero.astro";
 import ProjectsGrid from "../components/projects_grid.astro";
+import Services from "../components/Services.astro";
+import About from "../components/about.astro";
 import ContactForm from "../components/contact_form.astro";
 import Footer from "../components/footer.astro";
+import '../styles/global.css';
 
 const resend = new Resend(import.meta.env.API_SEND_MAIL_RESEND);
 
@@ -69,13 +72,19 @@ if (Astro.request.method === "POST") {
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>LuminaSystem</title>
+		<script src="https://unpkg.com/feather-icons" defer></script>
 	</head>
 	<body>
 		<Header />
 		<Hero />
+		<Services />
+		<About />
 		<ProjectsGrid />
 		<ContactForm />
 		<Footer />
+		<script>
+			(window as any).feather?.replace();
+		</script>
 	</body>
 </html>
 
